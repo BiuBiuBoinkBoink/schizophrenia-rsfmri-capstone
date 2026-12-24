@@ -1,0 +1,44 @@
+project:
+  name: cobre-zalff-medicalnet-production
+  research_only: true
+  split_seed: 42
+  training_seeds:
+  - 42
+  - 123
+  - 2026
+data:
+  modality: zALFF
+  target_shape_dhw:
+  - 64
+  - 80
+  - 64
+  tuning_manifest: metadata/split_seed42_tuning_hpc.csv
+  tuning_lock: metadata/split_seed42_tuning.lock.json
+model:
+  architecture: medicalnet_resnet18_3d
+  hidden_units: 128
+  dropout: 0.5
+  freeze_batch_norm_statistics: true
+  fine_tune_scope: full
+training:
+  head_learning_rate: 0.001
+  fine_tune_learning_rate: 0.0001
+  batch_size: 2
+  head_maximum_epochs: 30
+  fine_tune_maximum_epochs: 50
+  early_stopping_patience: 50
+  minimum_validation_loss_improvement: 0.0001
+  weight_decay: 1.0e-05
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-08
+  class_weight_threshold: 0.4
+  classification_threshold: 0.5
+  augmentation_mode: fixed
+experiment:
+  path: v3
+  stage: batch_size
+  candidate_name: batch_size
+  candidate_value: 2
+  seed: 2026
+  run_id: v3_bs2_seed2026

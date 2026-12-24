@@ -1,0 +1,17 @@
+# Never upload scans, participant lists, weights or run outputs
+*.nii
+*.nii.gz
+*.dcm
+*.pt
+*.pth
+*.zip
+data/
+weights/
+runs/
+artifacts/
+demo_output/
+metadata/*.csv
+.venv/
+__pycache__/
+.pytest_cache/
+.pytest-tmp/

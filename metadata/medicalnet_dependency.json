@@ -1,0 +1,11 @@
+{
+  "architecture": "MedicalNet 3D ResNet-18",
+  "official_repository": "https://github.com/Tencent/MedicalNet",
+  "repository_commit": "20f76aaab5cac8056eaf50b79ed97c09dbfbd3bd",
+  "shortcut_type": "A",
+  "weight_file": "resnet_18_23dataset.pth",
+  "weight_sha256": "61224f9317fcce873366deb3703183e92cc47325b726b69691b33536244e10f4",
+  "weight_size_bytes": 131992196,
+  "weight_source": "https://huggingface.co/TencentMedicalNet/MedicalNet-Resnet18/resolve/main/resnet_18_23dataset.pth",
+  "weight_status": "not_stored_in_git"
+}

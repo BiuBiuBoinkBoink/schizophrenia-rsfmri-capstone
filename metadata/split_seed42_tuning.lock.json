@@ -1,0 +1,13 @@
+{
+  "allowed_splits": [
+    "train",
+    "validation"
+  ],
+  "parent_split_sha256": "5d79794277cc4eb3a6cc547dddad986c0eb44d4907f923424b569dddf316dd71",
+  "schema_version": 1,
+  "split_counts": {
+    "train": 68,
+    "validation": 15
+  },
+  "tuning_manifest_sha256": "5f0d24de9b1826c59d5f9f654894c579df003ac1aa6af906f8a94cee6a515d68"
+}

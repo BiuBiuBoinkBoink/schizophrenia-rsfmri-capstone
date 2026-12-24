@@ -1,0 +1,64 @@
+project:
+  name: cobre-zalff-medicalnet
+  research_only: true
+  split_seed: 42
+  training_seeds: [42, 123, 2026]
+
+data:
+  modality: zALFF
+  expected_voxel_size_mm: [3.0, 3.0, 3.0]
+  target_shape_dhw: [64, 80, 64]
+  standardise_within_nonzero_mask: true
+  preparation_interpolation: none
+  split_train_validation_test: [0.70, 0.15, 0.15]
+  augmentation:
+    training_only: true
+    affine_probability: 0.5
+    max_rotation_degrees: 5.0
+    max_translation_voxels: 3.0
+    isotropic_scale_range: [0.95, 1.05]
+    intensity_probability: 0.5
+    intensity_scale_range: [0.95, 1.05]
+    left_right_reflection: false
+
+preprocessing:
+  remove_first_volumes: 10
+  retained_volumes: 140
+  tr_seconds: 2.0
+  slice_order: interleaved_ascending
+  alff_band_hz: [0.01, 0.08]
+  normalised_voxel_size_mm: [3.0, 3.0, 3.0]
+  result_smoothing_fwhm_mm: [6.0, 6.0, 6.0]
+  motion_policy: provisional_max_translation_3mm_or_rotation_3deg
+  motion_policy_status: supervisor_approval_pending
+  sensitivity_motion_policy: chapter3_compound_2mm_fd
+
+model:
+  architecture: medicalnet_resnet18_3d
+  hidden_units: 128
+  dropout: 0.5
+  output_logits: 1
+  freeze_batch_norm_statistics: true
+  optimiser: adam
+  loss: bce_with_logits
+
+training:
+  head_learning_rate: 0.001
+  fine_tune_learning_rate: 0.00005
+  batch_size: 4
+  head_maximum_epochs: 30
+  fine_tune_maximum_epochs: 50
+  early_stopping_patience: 5
+  minimum_validation_loss_improvement: 0.0001
+  weight_decay: 0.00001
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 0.00000001
+  class_weight_threshold: 0.4
+  classification_threshold: 0.5
+
+explainability:
+  method: gradcam_3d
+  target_class: schizophrenia
+  primary_top_percent: 10
+  sensitivity_top_percent: [5, 15]

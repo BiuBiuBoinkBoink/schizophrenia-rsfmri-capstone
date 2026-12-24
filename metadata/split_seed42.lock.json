@@ -1,0 +1,27 @@
+{
+  "class_counts": {
+    "test": {
+      "healthy_control": 9,
+      "schizophrenia": 6
+    },
+    "train": {
+      "healthy_control": 37,
+      "schizophrenia": 31
+    },
+    "validation": {
+      "healthy_control": 8,
+      "schizophrenia": 7
+    }
+  },
+  "seed": 42,
+  "source_manifest": "metadata\\cohort_3mm_zalff_manifest.csv",
+  "source_manifest_sha256": "4dfc4b5f8af1d1154136386cf51ba418073c4a69ddf31da3e3d41dd2d70ae540",
+  "split_counts": {
+    "test": 15,
+    "train": 68,
+    "validation": 15
+  },
+  "split_csv": "metadata\\split_seed42.csv",
+  "split_sha256": "5d79794277cc4eb3a6cc547dddad986c0eb44d4907f923424b569dddf316dd71",
+  "subjects": 98
+}

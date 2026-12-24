@@ -1,0 +1,31 @@
+project:
+  name: cobre-zalff-medicalnet-pilot
+  research_only: true
+  reportable: false
+
+model:
+  architecture: medicalnet_resnet18_3d
+  hidden_units: 128
+  dropout: 0.5
+  freeze_batch_norm_statistics: true
+
+training:
+  head_learning_rate: 0.001
+  fine_tune_learning_rate: 0.00005
+  batch_size: 4
+  head_maximum_epochs: 2
+  fine_tune_maximum_epochs: 2
+  early_stopping_patience: 2
+  minimum_validation_loss_improvement: 0.0001
+  weight_decay: 0.00001
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 0.00000001
+  class_weight_threshold: 0.4
+  classification_threshold: 0.5
+
+deadline_gate:
+  soft_deadline: "2026-11-20T23:59:59+08:00"
+  gpu_rate_rm_per_hour: 5.04
+  operational_ceiling_rm: 1500.0
+  reserve_fraction: 0.25

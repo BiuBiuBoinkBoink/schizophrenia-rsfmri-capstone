@@ -1,0 +1,29 @@
+{
+  "chapter3_by_diagnosis": {
+    "healthy_control": {
+      "fail": 36,
+      "pass": 18
+    },
+    "schizophrenia": {
+      "fail": 40,
+      "pass": 10
+    }
+  },
+  "chapter3_fail_subjects": 76,
+  "chapter3_pass_subjects": 28,
+  "complete_subjects": 104,
+  "expected_subjects": 104,
+  "incomplete_subjects": 0,
+  "pilot_3mm_by_diagnosis": {
+    "healthy_control": {
+      "fail": 0,
+      "pass": 54
+    },
+    "schizophrenia": {
+      "fail": 6,
+      "pass": 44
+    }
+  },
+  "pilot_3mm_fail_subjects": 6,
+  "pilot_3mm_pass_subjects": 98
+}
